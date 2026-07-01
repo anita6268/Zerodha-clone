@@ -21,12 +21,12 @@ const topicData = {
   "kite-web-mobile": "Support for Kite platform.",
   "gtt": "Good Till Triggered orders help.",
   "gtt-orders": "Good Till Triggered orders help.",
+
   "kite-api": "API related support.",
 
   "fund-withdrawal": "Withdraw funds from your account.",
   "adding-bank-accounts": "Add or manage bank accounts.",
   "adding-funds": "Add money to your trading account.",
-  "gtt-orders": "Good Till Triggered orders help.",
 
   "ledger": "View account ledger.",
   "portfolio": "Manage your investments.",

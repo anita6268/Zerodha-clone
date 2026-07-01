@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from "react";
 import axios from "axios";
 
 import GeneralContext from "./GeneralContext";
-
+import { API_URL } from "../config";
 
 import {
   BarChartOutlined,
@@ -49,7 +49,7 @@ const [analyticsStock, setAnalyticsStock] = useState(null);
 
   const fetchWatchlist = async () => {
   try {
-    const res = await axios.get("http://localhost:4000/watchlist");
+    const res = await axios.get(`${API_URL}/watchlist`);
 
     console.log("WATCHLIST DATA:", res.data);
 
@@ -64,7 +64,7 @@ const [analyticsStock, setAnalyticsStock] = useState(null);
     if (!form.name || !form.price || !form.percent) return;
 
     try {
-      await axios.post("http://localhost:4000/watchlist", {
+      await axios.post(`${API_URL}/watchlist`, {
         name: form.name,
         price: Number(form.price),
         percent: form.percent,
@@ -87,7 +87,7 @@ const [analyticsStock, setAnalyticsStock] = useState(null);
 
   const confirmDelete = async () => {
     try {
-      await axios.delete(`http://localhost:4000/watchlist/${deleteId}`);
+      await axios.delete(`${API_URL}/watchlist/${deleteId}`);
       fetchWatchlist();
     } catch (err) {
       console.log("Delete error:", err);
@@ -114,10 +114,7 @@ const [analyticsStock, setAnalyticsStock] = useState(null);
 
 const saveEdit = async () => {
   try {
-    await axios.put(
-      `http://localhost:4000/watchlist/${editStockData._id}`,
-      editForm
-    );
+    await axios.put(`${API_URL}/watchlist/${editStockData._id}`, editForm);
 
     setEditStockData(null);
     fetchWatchlist();
@@ -127,7 +124,7 @@ const saveEdit = async () => {
 };
 const getAIRecommendation = async (stock) => {
   try {
-    const res = await axios.post("http://localhost:4000/ai", {
+    const res = await axios.post(`${API_URL}/ai`, {
       name: stock.name,
       price: stock.price,
       percent: stock.percent,

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-
+import { API_URL } from "../config";
 function Signup() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -9,7 +9,7 @@ function Signup() {
 
   const registerUser = async () => {
     try {
-      const res = await axios.post("http://localhost:4000/auth/register", {
+      const res = await axios.post(`${API_URL}/auth/register`, {
         email,
         password,
       });
