@@ -34,8 +34,8 @@ function Login() {
 
       alert("Login Successful");
 
-window.location.href =
-  "https://zerodha-clone-7y4g-roan.vercel.app/dashboard";
+      // ✅ CLEAN REDIRECT (IMPORTANT FIX)
+      navigate("/dashboard");
 
     } catch (err) {
       console.log(err);
@@ -100,7 +100,7 @@ window.location.href =
         {loading ? "Logging in..." : "Login"}
       </button>
 
-      {/* SIGNUP LINK */}
+      {/* SIGNUP */}
       <p className="mt-3 text-center">
         Don't have an account? <Link to="/signup">Signup</Link>
       </p>
@@ -108,4 +108,4 @@ window.location.href =
   );
 }
 
-export default Login;
+export default Login; 

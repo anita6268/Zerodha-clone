@@ -19,11 +19,14 @@ import StaticPage from "./landing_page/StaticPage";
 import OpenAccount from "./landing_page/OpenAccount";
 
 /* Dashboard */
-//import Dashboard from "./components/Dashboard";
 import Dashboard from "./components/DashboardBridge";
+
 /* Layout */
 import Navbar from "./landing_page/Navbar";
 import Footer from "./landing_page/Footer";
+
+/* Protected Route */
+import ProtectedRoute from "./routes/ProtectedRoute";
 
 /* Styles */
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -48,8 +51,15 @@ root.render(
           <Route path="/signup" element={<Signup />} />
           <Route path="/login" element={<Login />} />
 
-          {/* DASHBOARD */}
-          <Route path="/dashboard/*" element={<Dashboard />} />
+          {/* 🔥 PROTECTED DASHBOARD */}
+          <Route
+            path="/dashboard/*"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
 
           {/* MAIN PAGES */}
           <Route path="/about" element={<AboutPage />} />
