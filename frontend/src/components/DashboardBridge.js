@@ -12,16 +12,7 @@ function DashboardBridge() {
   return (
     <div style={{ padding: "40px" }}>
       <h2>Redirecting to Dashboard</h2>
-      <p>
-        Dashboard is hosted in a separate app. You should be redirected automatically.
-      </p>
-      <p>
-        If it does not open, click below:
-      </p>
-
-      <a href={DASHBOARD_URL} target="_blank" rel="noreferrer">
-        Open Dashboard
-      </a>
+      
     </div>
   );
 }

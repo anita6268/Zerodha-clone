@@ -19,6 +19,8 @@ import { DoughnutChart } from "./DoughnoutChart";
 const WatchList = () => {
   const generalContext = useContext(GeneralContext);
 const [aiData, setAiData] = useState({});
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState("");
   const [watchlist, setWatchlist] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 // const [aiResult, setAiResult] = useState("");
@@ -124,6 +126,9 @@ const saveEdit = async () => {
 };
 const getAIRecommendation = async (stock) => {
   try {
+    setAiLoading(true);
+    setAiError("");
+
     const res = await axios.post(`${API_URL}/ai`, {
       name: stock.name,
       price: stock.price,
@@ -140,6 +145,9 @@ const getAIRecommendation = async (stock) => {
     }));
   } catch (err) {
     console.log("AI ERROR:", err);
+    setAiError(err?.response?.data?.error || err.message || "AI request failed");
+  } finally {
+    setAiLoading(false);
   }
 };
   /* ================= FILTER ================= */
@@ -316,15 +324,21 @@ const getAIRecommendation = async (stock) => {
         <b>Trend:</b>{" "}
         {analyticsStock.isDown ? "📉 Down" : "📈 Up"}
       </p>
-   
-{analyticsStock && aiData[analyticsStock._id]?.text && (
-  <div>
-    <h4>🤖 AI Recommendation</h4>
-    <p>{aiData[analyticsStock._id].text}</p>
-  </div>
-)}
 
+      {aiLoading && analyticsStock && (
+        <p>Loading AI recommendation...</p>
+      )}
 
+      {aiError && analyticsStock && (
+        <p style={{ color: "red" }}>{aiError}</p>
+      )}
+
+      {analyticsStock && aiData[analyticsStock._id]?.text && (
+        <div>
+          <h4>🤖 AI Recommendation</h4>
+          <p>{aiData[analyticsStock._id].text}</p>
+        </div>
+      )}
 
       <button
   onClick={() => {
@@ -412,13 +426,12 @@ const WatchListActions = ({ uid, id, stock, onDelete, onEdit,onAnalytics, genera
         <DeleteIcon style={{ color: "red" }} />
       </button>
 
-
-<button onClick={() => onAnalytics(stock)}>
-  <BarChartOutlined />
-</button>
-<button onClick={() => setShowMenu(!showMenu)}>
-  <MoreHoriz />
-</button>
+      <button onClick={() => onAnalytics(stock)} style={{ minWidth: "72px" }}>
+        AI Analysis
+      </button>
+      <button onClick={() => setShowMenu(!showMenu)}>
+        <MoreHoriz />
+      </button>
 
 {showMenu && (
   <div

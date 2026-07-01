@@ -1,10 +1,17 @@
 
 require("dotenv").config();
 const { Ollama } = require("ollama");
+const OpenAI = require("openai");
 
+const OLLAMA_HOST = process.env.OLLAMA_HOST || "http://127.0.0.1:11434";
 const ollama = new Ollama({
-  host: "http://127.0.0.1:11434"
+  host: OLLAMA_HOST,
 });
+
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
 const express = require("express");
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
@@ -149,36 +156,55 @@ app.post("/ai", async (req, res) => {
 
     const { name, price, percent, trend } = req.body;
 
-    const response = await ollama.chat({
-  model: "llama3.2",
-  messages: [
-    {
-      role: "user",
-      content: `
-Stock: ${req.body.name}
-Price: ${req.body.price}
-Percent: ${req.body.percent}
-Trend: ${req.body.trend}
-
-Return ONLY:
-BUY / HOLD / SELL + max 10 word reason
-No explanation, no paragraph.
-      `
+    if (!name || price === undefined || percent === undefined) {
+      return res.status(400).json({ error: "Missing required stock fields" });
     }
-  ],
-  options: {
-    temperature: 0.3,
-   num_predict: 25
-  }
-});
+
+    let recommendation;
+
+    if (process.env.OPENAI_API_KEY) {
+      const prompt = `You are a stock market analyst. Provide a short investment recommendation in one sentence based on the stock data below.\n\nStock: ${name}\nPrice: ${price}\nChange: ${percent}%\nTrend: ${trend}\n\nReturn ONLY: BUY / HOLD / SELL + short reason, no extra explanation.`;
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o-mini",
+        messages: [
+          { role: "user", content: prompt },
+        ],
+        temperature: 0.3,
+        max_tokens: 80,
+      });
+
+      recommendation = response.choices?.[0]?.message?.content?.trim();
+    } else if (process.env.OLLAMA_HOST) {
+      const response = await ollama.chat({
+        model: "llama3.2",
+        messages: [
+          {
+            role: "user",
+            content: `Stock: ${name}\nPrice: ${price}\nPercent: ${percent}\nTrend: ${trend}\n\nReturn ONLY:\nBUY / HOLD / SELL + max 10 word reason\nNo explanation, no paragraph.`,
+          },
+        ],
+        options: {
+          temperature: 0.3,
+          num_predict: 25,
+        },
+      });
+
+      recommendation = response.message?.content?.trim();
+    } else {
+      return res.status(500).json({ error: "AI is not configured. Set OPENAI_API_KEY or OLLAMA_HOST." });
+    }
+
+    if (!recommendation) {
+      throw new Error("AI returned empty recommendation");
+    }
 
     res.json({
       success: true,
-      recommendation: response.message.content
+      recommendation,
     });
-
   } catch (error) {
-    console.log(error);
+    console.error("AI ERROR:", error);
     res.status(500).json({ error: "AI failed" });
   }
 });
