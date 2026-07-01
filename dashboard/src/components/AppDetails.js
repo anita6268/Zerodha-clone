@@ -264,15 +264,4 @@ const heatCard = {
   textAlign: "center",
 };
 
-const th = {
-  textAlign: "left",
-  padding: "10px",
-  borderBottom: "1px solid #eee",
-};
-
-const td = {
-  padding: "10px",
-  borderBottom: "1px solid #eee",
-};
-
 export default AppDetails;

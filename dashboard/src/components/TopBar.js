@@ -1,10 +1,7 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import Menu from "./Menu";
 
 const TopBar = () => {
-  const navigate = useNavigate();
-
   return (
     <div className="topbar-container">
       
