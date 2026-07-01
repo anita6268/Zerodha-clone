@@ -330,7 +330,9 @@ const getAIRecommendation = async (stock) => {
       )}
 
       {aiError && analyticsStock && (
-        <p style={{ color: "red" }}>{aiError}</p>
+        <p style={{ color: "red", wordBreak: "break-word" }}>
+          AI error: {aiError}
+        </p>
       )}
 
       {analyticsStock && aiData[analyticsStock._id]?.text && (

@@ -205,7 +205,13 @@ app.post("/ai", async (req, res) => {
     });
   } catch (error) {
     console.error("AI ERROR:", error);
-    res.status(500).json({ error: "AI failed" });
+    const errorMessage = error?.response?.data || error?.message || "AI failed";
+    res.status(500).json({
+      error:
+        typeof errorMessage === "string"
+          ? errorMessage
+          : JSON.stringify(errorMessage),
+    });
   }
 });
 app.get("/funds", async (req, res) => {
