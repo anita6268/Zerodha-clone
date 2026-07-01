@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { API_URL } from "../config";
 
 function Login() {
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -32,11 +34,11 @@ function Login() {
 
       alert("Login Successful");
 
-      // Redirect to dashboard
-      window.location.href = "/";
+window.location.href =
+  "https://zerodha-clone-7y4g-roan.vercel.app/dashboard";
+
     } catch (err) {
       console.log(err);
-
       alert(err?.response?.data?.error || "Login Failed");
     } finally {
       setLoading(false);
@@ -64,7 +66,7 @@ function Login() {
         onChange={(e) => setEmail(e.target.value)}
       />
 
-      {/* PASSWORD + TOGGLE */}
+      {/* PASSWORD */}
       <div style={{ position: "relative" }}>
         <input
           type={showPassword ? "text" : "password"}
@@ -100,8 +102,7 @@ function Login() {
 
       {/* SIGNUP LINK */}
       <p className="mt-3 text-center">
-        Don't have an account?{" "}
-        <Link to="/signup">Signup</Link>
+        Don't have an account? <Link to="/signup">Signup</Link>
       </p>
     </div>
   );
