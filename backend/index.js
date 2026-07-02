@@ -1,10 +1,5 @@
 
 require("dotenv").config();
-const { Ollama } = require("ollama");
-
-// Prefer using Ollama for on-prem / local inference to avoid external quota issues.
-const OLLAMA_HOST = process.env.OLLAMA_HOST || "http://127.0.0.1:11434";
-const ollama = new Ollama({ host: OLLAMA_HOST });
 
 const express = require("express");
 const mongoose = require("mongoose");
@@ -144,52 +139,6 @@ app.put("/watchlist/:id", async (req, res) => {
   }
 });
 
-app.post("/ai", async (req, res) => {
-  try {
-    console.log("AI ROUTE HIT");
-
-    const { name, price, percent, trend } = req.body;
-
-    if (!name || price === undefined || percent === undefined) {
-      return res.status(400).json({ error: "Missing required stock fields" });
-    }
-
-    let recommendation;
-
-    // Use Ollama for generating the recommendation. Model can be configured via env.
-    const modelName = process.env.OLLAMA_MODEL || "llama3.2";
-    const prompt = `You are a stock market analyst. Provide a short investment recommendation in one sentence based on the stock data below.\n\nStock: ${name}\nPrice: ${price}\nChange: ${percent}%\nTrend: ${trend}\n\nReturn ONLY: BUY / HOLD / SELL + short reason, no extra explanation.`;
-
-    const response = await ollama.chat({
-      model: modelName,
-      messages: [{ role: "user", content: prompt }],
-      options: {
-        temperature: 0.3,
-        num_predict: 25,
-      },
-    });
-
-    recommendation = response?.message?.content?.trim();
-
-    if (!recommendation) {
-      throw new Error("AI returned empty recommendation");
-    }
-
-    res.json({
-      success: true,
-      recommendation,
-    });
-  } catch (error) {
-    console.error("AI ERROR:", error);
-    const errorMessage = error?.response?.data || error?.message || "AI failed";
-    res.status(500).json({
-      error:
-        typeof errorMessage === "string"
-          ? errorMessage
-          : JSON.stringify(errorMessage),
-    });
-  }
-});
 app.get("/funds", async (req, res) => {
   try {
     let funds = await UserFundsModel.findOne();

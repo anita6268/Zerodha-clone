@@ -136,21 +136,6 @@ const AppDetails = () => {
         </div>
       );
 
-    case "ai-stock-predictor":
-      return (
-        <div style={statsGrid}>
-          <div style={statsCard}>
-            <h3>🤖 AI Prediction</h3>
-            <p>RELIANCE → Bullish</p>
-          </div>
-
-          <div style={statsCard}>
-            <h3>🎯 Confidence</h3>
-            <h2>92%</h2>
-          </div>
-        </div>
-      );
-
     case "crypto-tracker":
       return (
         <div style={statsGrid}>

@@ -5,7 +5,6 @@ import GeneralContext from "./GeneralContext";
 import { API_URL } from "../config";
 
 import {
-  BarChartOutlined,
   KeyboardArrowDown,
   KeyboardArrowUp,
   MoreHoriz,
@@ -18,13 +17,8 @@ import { DoughnutChart } from "./DoughnoutChart";
 
 const WatchList = () => {
   const generalContext = useContext(GeneralContext);
-const [aiData, setAiData] = useState({});
-  const [aiLoading, setAiLoading] = useState(false);
-  const [aiError, setAiError] = useState("");
   const [watchlist, setWatchlist] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
-// const [aiResult, setAiResult] = useState("");
-// const [loadingAI, setLoadingAI] = useState(false);
   const [form, setForm] = useState({
     name: "",
     price: "",
@@ -43,7 +37,6 @@ const [editForm, setEditForm] = useState({
   percent: "",
   isDown: false,
 });
-const [analyticsStock, setAnalyticsStock] = useState(null);
   /* ================= FETCH ================= */
   useEffect(() => {
     fetchWatchlist();
@@ -124,32 +117,6 @@ const saveEdit = async () => {
     console.log(err);
   }
 };
-const getAIRecommendation = async (stock) => {
-  try {
-    setAiLoading(true);
-    setAiError("");
-
-    const res = await axios.post(`${API_URL}/ai`, {
-      name: stock.name,
-      price: stock.price,
-      percent: stock.percent,
-      trend: stock.isDown ? "Down" : "Up",
-    });
-
-    setAiData((prev) => ({
-      ...prev,
-      [stock._id]: {
-        loading: false,
-        text: res.data.recommendation,
-      },
-    }));
-  } catch (err) {
-    console.log("AI ERROR:", err);
-    setAiError(err?.response?.data?.error || err.message || "AI request failed");
-  } finally {
-    setAiLoading(false);
-  }
-};
   /* ================= FILTER ================= */
   const filteredStocks = watchlist.filter((stock) =>
     stock?.name?.toLowerCase().includes(searchTerm.toLowerCase())
@@ -223,16 +190,12 @@ const getAIRecommendation = async (stock) => {
       <ul className="list">
         {filteredStocks.map((stock) => (
           <WatchListItem
-  key={stock._id}
-  stock={stock}
-  generalContext={generalContext}
-  onDelete={askDelete}
-  onEdit={openEditPopup}
-   onAnalytics={(stock) => {
-    setAnalyticsStock(stock);
-    getAIRecommendation(stock);
-  }}
-/>
+            key={stock._id}
+            stock={stock}
+            generalContext={generalContext}
+            onDelete={askDelete}
+            onEdit={openEditPopup}
+          />
         ))}
       </ul>
 
@@ -311,49 +274,6 @@ const getAIRecommendation = async (stock) => {
     </div>
   </div>
 )}
-{analyticsStock && (
-  <div className="modal-overlay">
-    <div className="modal-box">
-
-      <h3>Stock Analytics</h3>
-
-      <p><b>Name:</b> {analyticsStock.name}</p>
-      <p><b>Price:</b> ₹ {analyticsStock.price}</p>
-      <p><b>Percent:</b> {analyticsStock.percent}</p>
-      <p>
-        <b>Trend:</b>{" "}
-        {analyticsStock.isDown ? "📉 Down" : "📈 Up"}
-      </p>
-
-      {aiLoading && analyticsStock && (
-        <p>Loading AI recommendation...</p>
-      )}
-
-      {aiError && analyticsStock && (
-        <p style={{ color: "red", wordBreak: "break-word" }}>
-          AI error: {aiError}
-        </p>
-      )}
-
-      {analyticsStock && aiData[analyticsStock._id]?.text && (
-        <div>
-          <h4>🤖 AI Recommendation</h4>
-          <p>{aiData[analyticsStock._id].text}</p>
-        </div>
-      )}
-
-      <button
-  onClick={() => {
-    setAnalyticsStock(null);
-   
-  }}
->
-  Close
-</button>
-
-    </div>
-  </div>
-)}
 
     </div>
   );
@@ -363,7 +283,7 @@ export default WatchList;
 
 /* ================= ITEM ================= */
 
-const WatchListItem = ({ stock, generalContext, onDelete,  onEdit,  onAnalytics }) => {
+const WatchListItem = ({ stock, generalContext, onDelete, onEdit }) => {
    console.log("RENDERING:", stock);
   const [showActions, setShowActions] = useState(false);
 
@@ -396,8 +316,7 @@ const WatchListItem = ({ stock, generalContext, onDelete,  onEdit,  onAnalytics 
           id={stock._id}
           stock={stock}
           onDelete={onDelete}
-           onEdit={onEdit}
-            onAnalytics={onAnalytics}
+          onEdit={onEdit}
           generalContext={generalContext}
         />
       )}
@@ -407,7 +326,7 @@ const WatchListItem = ({ stock, generalContext, onDelete,  onEdit,  onAnalytics 
 
 /* ================= ACTIONS ================= */
 
-const WatchListActions = ({ uid, id, stock, onDelete, onEdit,onAnalytics, generalContext }) => {
+const WatchListActions = ({ uid, id, stock, onDelete, onEdit, generalContext }) => {
   const [showMenu, setShowMenu] = useState(false);
   return (
     <span
@@ -426,10 +345,6 @@ const WatchListActions = ({ uid, id, stock, onDelete, onEdit,onAnalytics, genera
 </button>
       <button onClick={() => onDelete(id)}>
         <DeleteIcon style={{ color: "red" }} />
-      </button>
-
-      <button onClick={() => onAnalytics(stock)} style={{ minWidth: "72px" }}>
-        AI Analysis
       </button>
       <button onClick={() => setShowMenu(!showMenu)}>
         <MoreHoriz />
@@ -454,16 +369,6 @@ const WatchListActions = ({ uid, id, stock, onDelete, onEdit,onAnalytics, genera
       }}
     >
       Edit
-    </p>
-
-    <p
-      style={{ cursor: "pointer" }}
-      onClick={() => {
-        onAnalytics(stock);
-        setShowMenu(false);
-      }}
-    >
-      Analytics
     </p>
 
     <p

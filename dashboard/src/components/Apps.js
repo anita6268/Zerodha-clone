@@ -63,12 +63,6 @@ const Apps = () => {
       category: "trading",
     },
     {
-      title: "AI Stock Predictor",
-      desc: "AI-based stock insights",
-      icon: "🤖",
-      category: "tools",
-    },
-    {
       title: "Crypto Tracker",
       desc: "Live crypto prices",
       icon: "₿",

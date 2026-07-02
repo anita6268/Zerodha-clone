@@ -139,17 +139,6 @@ const withdrawFunds = () => {
           <p>✅ Your funds are healthy. You can trade safely.</p>
         )}
       </div>
-<div className="insight-box">
-  <h4>🤖 AI Fund Advisor</h4>
-
-  {funds.available < 5000 ? (
-    <p>Low funds detected. Avoid opening large positions.</p>
-  ) : funds.available < 15000 ? (
-    <p>Funds are moderate. Trade with proper risk management.</p>
-  ) : (
-    <p>Strong capital available for diversified trading.</p>
-  )}
-</div>
       {/* ================= TABLE ================= */}
       <div className="table">
 
