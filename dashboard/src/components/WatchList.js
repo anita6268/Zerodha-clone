@@ -328,11 +328,36 @@ const WatchListItem = ({ stock, generalContext, onDelete, onEdit }) => {
 
 const WatchListActions = ({ uid, id, stock, onDelete, onEdit, generalContext }) => {
   const [showMenu, setShowMenu] = useState(false);
+  const [recommendation, setRecommendation] = useState(null);
+  const [loadingRecommendation, setLoadingRecommendation] = useState(false);
+  const [recommendationError, setRecommendationError] = useState(null);
+
+  const getRecommendation = async () => {
+    setLoadingRecommendation(true);
+    setRecommendationError(null);
+
+    try {
+      const response = await axios.post(`${API_URL}/ai/recommend`, {
+        stockName: stock.name,
+        price: stock.price,
+        percent: stock.percent,
+        trend: stock.isDown ? "down" : "up",
+      });
+
+      setRecommendation(response.data?.recommendation || "No recommendation available.");
+    } catch (err) {
+      console.error("Recommendation error:", err);
+      setRecommendationError("Unable to fetch recommendation.");
+    } finally {
+      setLoadingRecommendation(false);
+    }
+  };
+
   return (
     <span
-  className="actions"
-  style={{ position: "relative" }}
->
+      className="actions"
+      style={{ position: "relative" }}
+    >
       <button onClick={() => generalContext.openBuyWindow(uid)}>
         Buy
       </button>
@@ -340,48 +365,67 @@ const WatchListActions = ({ uid, id, stock, onDelete, onEdit, generalContext }) 
       <button onClick={() => generalContext.openSellWindow(uid)}>
         Sell
       </button>
-<button onClick={() => onEdit(stock)}>
-  Edit
-</button>
+
+      <button onClick={() => onEdit(stock)}>
+        Edit
+      </button>
+
       <button onClick={() => onDelete(id)}>
         <DeleteIcon style={{ color: "red" }} />
       </button>
+
+      <button onClick={getRecommendation} disabled={loadingRecommendation}>
+        {loadingRecommendation ? "Thinking..." : "AI"}
+      </button>
+
       <button onClick={() => setShowMenu(!showMenu)}>
         <MoreHoriz />
       </button>
 
-{showMenu && (
-  <div
-    style={{
-      position: "absolute",
-      background: "#fff",
-      border: "1px solid #ddd",
-      padding: "10px",
-      borderRadius: "8px",
-      zIndex: 1000,
-    }}
-  >
-    <p
-      style={{ cursor: "pointer" }}
-      onClick={() => {
-        onEdit(stock);
-        setShowMenu(false);
-      }}
-    >
-      Edit
-    </p>
+      {recommendation && (
+        <div className="recommendation-box" style={{ marginTop: "10px" }}>
+          <strong>AI:</strong> {recommendation}
+        </div>
+      )}
 
-    <p
-      style={{ cursor: "pointer", color: "red" }}
-      onClick={() => {
-        onDelete(id);
-        setShowMenu(false);
-      }}
-    >
-      Delete
-    </p>
-  </div>
-)}
+      {recommendationError && (
+        <div className="recommendation-box" style={{ marginTop: "10px", color: "red" }}>
+          {recommendationError}
+        </div>
+      )}
+
+      {showMenu && (
+        <div
+          style={{
+            position: "absolute",
+            background: "#fff",
+            border: "1px solid #ddd",
+            padding: "10px",
+            borderRadius: "8px",
+            zIndex: 1000,
+          }}
+        >
+          <p
+            style={{ cursor: "pointer" }}
+            onClick={() => {
+              onEdit(stock);
+              setShowMenu(false);
+            }}
+          >
+            Edit
+          </p>
+
+          <p
+            style={{ cursor: "pointer", color: "red" }}
+            onClick={() => {
+              onDelete(id);
+              setShowMenu(false);
+            }}
+          >
+            Delete
+          </p>
+        </div>
+      )}
     </span>
   );
 };

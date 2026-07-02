@@ -1,10 +1,8 @@
-const { Schema } = require("mongoose");
+import { Schema } from "mongoose";
 
-const WatchlistSchema = new Schema({
+export const WatchlistSchema = new Schema({
   name: String,
   price: Number,
   percent: String,
   isDown: Boolean,
 });
-
-module.exports = { WatchlistSchema };

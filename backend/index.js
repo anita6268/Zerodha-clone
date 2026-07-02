@@ -1,12 +1,14 @@
 
-require("dotenv").config();
+import dotenv from "dotenv";
+import express from "express";
+import mongoose from "mongoose";
+import bodyParser from "body-parser";
+import cors from "cors";
+import dns from "dns";
+import authRoutes from "./routes/auth.js";
+import aiRoutes from "./routes/ai.routes.js";
 
-const express = require("express");
-const mongoose = require("mongoose");
-const bodyParser = require("body-parser");
-const cors = require("cors");
-const dns = require("dns");
-const authRoutes = require("./routes/auth");
+dotenv.config();
 dns.setDefaultResultOrder("ipv4first");
 
 const app = express();
@@ -15,13 +17,14 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 app.use("/auth", authRoutes);
+app.use("/api/ai", aiRoutes);
 // ================= MODELS =================
-const { HoldingsModel } = require("./model/HoldingsModel");
-const { PositionsModel } = require("./model/PositionsModel");
-const { OrdersModel } = require("./model/OrdersModel");
-const { WatchlistModel } = require("./model/WatchlistModel");
-const { UserFundsModel } = require("./model/UserFundsModel");
-const PORT = process.env.PORT || 4000;
+import { HoldingsModel } from "./model/HoldingsModel.js";
+import { PositionsModel } from "./model/PositionsModel.js";
+import { OrdersModel } from "./model/OrdersModel.js";
+import { WatchlistModel } from "./model/WatchlistModel.js";
+import { UserFundsModel } from "./model/UserFundsModel.js";
+const PORT = process.env.PORT || 5000;
 const uri = process.env.MONGO_URL;
 
 // ================= HOLDINGS =================

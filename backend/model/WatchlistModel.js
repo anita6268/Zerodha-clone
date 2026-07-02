@@ -1,6 +1,4 @@
-const { model } = require("mongoose");
-const { WatchlistSchema } = require("../schemas/WatchlistSchema");
+import { model } from "mongoose";
+import { WatchlistSchema } from "../schemas/WatchlistSchema.js";
 
-const WatchlistModel = new model("watchlist", WatchlistSchema);
-
-module.exports = { WatchlistModel };
+export const WatchlistModel = model("watchlist", WatchlistSchema);

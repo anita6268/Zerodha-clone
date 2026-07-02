@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const userFundsSchema = new mongoose.Schema({
   balance: {
@@ -7,9 +7,7 @@ const userFundsSchema = new mongoose.Schema({
   },
 });
 
-const UserFundsModel = mongoose.model(
+export const UserFundsModel = mongoose.model(
   "UserFunds",
   userFundsSchema
 );
-
-module.exports = { UserFundsModel };
