@@ -1,16 +1,10 @@
 
 require("dotenv").config();
 const { Ollama } = require("ollama");
-const OpenAI = require("openai");
 
+// Prefer using Ollama for on-prem / local inference to avoid external quota issues.
 const OLLAMA_HOST = process.env.OLLAMA_HOST || "http://127.0.0.1:11434";
-const ollama = new Ollama({
-  host: OLLAMA_HOST,
-});
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+const ollama = new Ollama({ host: OLLAMA_HOST });
 
 const express = require("express");
 const mongoose = require("mongoose");
@@ -162,38 +156,20 @@ app.post("/ai", async (req, res) => {
 
     let recommendation;
 
-    if (process.env.OPENAI_API_KEY) {
-      const prompt = `You are a stock market analyst. Provide a short investment recommendation in one sentence based on the stock data below.\n\nStock: ${name}\nPrice: ${price}\nChange: ${percent}%\nTrend: ${trend}\n\nReturn ONLY: BUY / HOLD / SELL + short reason, no extra explanation.`;
+    // Use Ollama for generating the recommendation. Model can be configured via env.
+    const modelName = process.env.OLLAMA_MODEL || "llama3.2";
+    const prompt = `You are a stock market analyst. Provide a short investment recommendation in one sentence based on the stock data below.\n\nStock: ${name}\nPrice: ${price}\nChange: ${percent}%\nTrend: ${trend}\n\nReturn ONLY: BUY / HOLD / SELL + short reason, no extra explanation.`;
 
-      const response = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
-        messages: [
-          { role: "user", content: prompt },
-        ],
+    const response = await ollama.chat({
+      model: modelName,
+      messages: [{ role: "user", content: prompt }],
+      options: {
         temperature: 0.3,
-        max_tokens: 80,
-      });
+        num_predict: 25,
+      },
+    });
 
-      recommendation = response.choices?.[0]?.message?.content?.trim();
-    } else if (process.env.OLLAMA_HOST) {
-      const response = await ollama.chat({
-        model: "llama3.2",
-        messages: [
-          {
-            role: "user",
-            content: `Stock: ${name}\nPrice: ${price}\nPercent: ${percent}\nTrend: ${trend}\n\nReturn ONLY:\nBUY / HOLD / SELL + max 10 word reason\nNo explanation, no paragraph.`,
-          },
-        ],
-        options: {
-          temperature: 0.3,
-          num_predict: 25,
-        },
-      });
-
-      recommendation = response.message?.content?.trim();
-    } else {
-      return res.status(500).json({ error: "AI is not configured. Set OPENAI_API_KEY or OLLAMA_HOST." });
-    }
+    recommendation = response?.message?.content?.trim();
 
     if (!recommendation) {
       throw new Error("AI returned empty recommendation");
