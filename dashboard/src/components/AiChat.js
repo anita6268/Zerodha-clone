@@ -3,37 +3,104 @@ import { useState } from "react";
 export default function AIChat() {
   const [message, setMessage] = useState("");
   const [response, setResponse] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  // 👇 YE FUNCTION YAHAN ADD HOGA
+  const API_URL = "https://zerodha-clone-oxcz.onrender.com";
+
   const sendMessage = async () => {
-    const res = await fetch("http://localhost:5000/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message }),
-    });
+    if (!message.trim()) return;
 
-    const data = await res.json();
+    try {
+      setLoading(true);
 
-    setResponse(
-  data?.choices?.[0]?.message?.content || "No response from AI"
-);
+      const res = await fetch(`${API_URL}/api/chat`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ message }),
+      });
+
+      if (!res.ok) {
+        throw new Error(`Server Error: ${res.status}`);
+      }
+
+      const data = await res.json();
+
+      setResponse(
+        data?.choices?.[0]?.message?.content ||
+          data?.error ||
+          "No response from AI"
+      );
+
+      // Clear input after successful send
+      setMessage("");
+    } catch (error) {
+      console.error("AI Error:", error);
+      setResponse(" Unable to connect to AI server.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div>
-      <h2>AI Chat Page</h2>
+    <div
+      style={{
+        maxWidth: "700px",
+        margin: "40px auto",
+        padding: "20px",
+        border: "1px solid #ddd",
+        borderRadius: "10px",
+        fontFamily: "Arial, sans-serif",
+      }}
+    >
+      <h2> AI Chat</h2>
 
       <input
+        type="text"
         value={message}
         onChange={(e) => setMessage(e.target.value)}
-        placeholder="Ask AI..."
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            sendMessage();
+          }
+        }}
+        placeholder="Ask AI anything..."
+        style={{
+          width: "100%",
+          padding: "12px",
+          fontSize: "16px",
+          marginBottom: "12px",
+          borderRadius: "6px",
+          border: "1px solid #ccc",
+          boxSizing: "border-box",
+        }}
       />
 
-      <button onClick={sendMessage}>Send</button>
+      <button
+        onClick={sendMessage}
+        disabled={loading}
+        style={{
+          padding: "10px 20px",
+          fontSize: "16px",
+          cursor: loading ? "not-allowed" : "pointer",
+        }}
+      >
+        {loading ? "Thinking..." : "Send"}
+      </button>
 
-      <div>
-        <h3>Response:</h3>
-        <p>{response}</p>
+      <div
+        style={{
+          marginTop: "20px",
+          padding: "15px",
+          background: "#f5f5f5",
+          borderRadius: "8px",
+          minHeight: "80px",
+        }}
+      >
+        <strong>AI Response:</strong>
+        <p>{loading ? " AI is thinking..." : response}</p>
       </div>
     </div>
   );

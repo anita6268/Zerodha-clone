@@ -205,12 +205,12 @@ app.put("/funds", async (req, res) => {
 mongoose
   .connect(uri)
   .then(() => {
-    console.log("✅ MongoDB Connected Successfully");
+    console.log(" MongoDB Connected Successfully");
 
     app.listen(PORT, "0.0.0.0", () => {
-      console.log(`🚀 Server running on port ${PORT}`);
+      console.log(` Server running on port ${PORT}`);
     });
   })
   .catch((err) => {
-    console.error("❌ MongoDB Error:", err);
+    console.error(" MongoDB Error:", err);
   });

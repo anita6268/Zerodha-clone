@@ -27,7 +27,7 @@ export const chatWithGroq = async (req, res) => {
     res.json(response.data);
 
   } catch (error) {
-    console.log("🔥 GROQ ERROR:", error.response?.data || error.message);
+    console.log(" GROQ ERROR:", error.response?.data || error.message);
 
     res.status(500).json({
       error: "Groq API failed",

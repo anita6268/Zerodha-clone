@@ -49,7 +49,7 @@ const Dashboard = () => {
             <Route path="funds" element={<Funds />} />
             <Route path="ai" element={<AIChat />} />
 
-            {/* 🔥 AI INSIDE ANALYTICS */}
+            {/*  AI INSIDE ANALYTICS */}
             
             <Route path="apps" element={<Apps />} />
             <Route path="apps/:name" element={<AppDetails />} />
