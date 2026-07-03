@@ -14,7 +14,9 @@ export default function AIChat() {
 
     const data = await res.json();
 
-    setResponse(data.choices[0].message.content);
+    setResponse(
+  data?.choices?.[0]?.message?.content || "No response from AI"
+);
   };
 
   return (
