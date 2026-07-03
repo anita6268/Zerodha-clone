@@ -66,6 +66,10 @@ const Menu = () => {
         <Link to="/holdings" style={linkStyle}>Holdings</Link>
         <Link to="/positions" style={linkStyle}>Positions</Link>
         <Link to="/funds" style={linkStyle}>Funds</Link>
+
+        {/* 🔥 AI INSIDE ANALYTICS (NEW) */}
+        
+
         <Link to="/apps" style={linkStyle}>Apps</Link>
       </div>
 
@@ -81,7 +85,7 @@ const Menu = () => {
             background: "#f5f5f5",
             padding: "6px 10px",
             borderRadius: "20px",
-            marginLeft: "30px"
+            marginLeft: "30px",
           }}
         >
           <div
@@ -97,15 +101,15 @@ const Menu = () => {
               fontSize: 12,
             }}
           >
-           {getInitials(user?.email || user?.name)}
+            {getInitials(user?.email || user?.name)}
           </div>
 
           <span style={{ fontSize: 13 }}>
-           {user?.email || user?.name || "User"}
+            {user?.email || user?.name || "User"}
           </span>
         </div>
 
-        {/* DROPDOWN (ONLY LOGOUT) */}
+        {/* DROPDOWN */}
         {isOpen && (
           <div
             style={{

@@ -6,7 +6,7 @@ import bodyParser from "body-parser";
 import cors from "cors";
 import dns from "dns";
 import authRoutes from "./routes/auth.js";
-
+import chatRoutes from "./routes/chat.routes.js";
 dotenv.config();
 dns.setDefaultResultOrder("ipv4first");
 
@@ -14,6 +14,8 @@ const app = express();
 
 // ================= MIDDLEWARE =================
 app.use(cors());
+app.use(express.json());
+app.use("/api", chatRoutes);
 app.use(bodyParser.json());
 app.use("/auth", authRoutes);
 app.get("/", (req, res) => {
