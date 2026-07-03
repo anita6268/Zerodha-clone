@@ -18,6 +18,12 @@ app.use(cors());
 app.use(bodyParser.json());
 app.use("/auth", authRoutes);
 app.use("/api/ai", aiRoutes);
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Zerodha Backend is Running 🚀",
+  });
+});
 // ================= MODELS =================
 import { HoldingsModel } from "./model/HoldingsModel.js";
 import { PositionsModel } from "./model/PositionsModel.js";

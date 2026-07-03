@@ -1,6 +1,6 @@
-const { Schema } = require("mongoose");
+import { Schema } from "mongoose";
 
-const HoldingsSchema = new Schema({
+export const HoldingsSchema = new Schema({
   name: String,
   qty: Number,
   avg: Number,
@@ -8,5 +8,3 @@ const HoldingsSchema = new Schema({
   net: String,
   day: String,
 });
-
-module.exports = { HoldingsSchema };

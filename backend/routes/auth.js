@@ -1,9 +1,9 @@
-const express = require("express");
-const router = express.Router();
+import express from "express";
+import User from "../model/UserModel.js";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
-const User = require("../model/UserModel");
-const bcrypt = require("bcryptjs");
-const jwt = require("jsonwebtoken");
+const router = express.Router();
 
 // ================= REGISTER =================
 router.post("/register", async (req, res) => {
@@ -110,4 +110,4 @@ router.post("/login", async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

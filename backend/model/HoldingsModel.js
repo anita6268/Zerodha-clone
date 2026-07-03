@@ -1,7 +1,4 @@
-const { model } = require("mongoose");
+import { model } from "mongoose";
+import { HoldingsSchema } from "../schemas/HoldingsSchema.js";
 
-const { HoldingsSchema } = require("../schemas/HoldingsSchema");
-
-const HoldingsModel = new model("holding", HoldingsSchema);
-
-module.exports = { HoldingsModel };
+export const HoldingsModel = model("holding", HoldingsSchema);
