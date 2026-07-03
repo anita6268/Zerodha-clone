@@ -6,7 +6,6 @@ import bodyParser from "body-parser";
 import cors from "cors";
 import dns from "dns";
 import authRoutes from "./routes/auth.js";
-import aiRoutes from "./routes/ai.routes.js";
 
 dotenv.config();
 dns.setDefaultResultOrder("ipv4first");
@@ -17,7 +16,6 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 app.use("/auth", authRoutes);
-app.use("/api/ai", aiRoutes);
 app.get("/", (req, res) => {
   res.json({
     success: true,

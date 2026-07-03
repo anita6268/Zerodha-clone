@@ -328,30 +328,6 @@ const WatchListItem = ({ stock, generalContext, onDelete, onEdit }) => {
 
 const WatchListActions = ({ uid, id, stock, onDelete, onEdit, generalContext }) => {
   const [showMenu, setShowMenu] = useState(false);
-  const [recommendation, setRecommendation] = useState(null);
-  const [loadingRecommendation, setLoadingRecommendation] = useState(false);
-  const [recommendationError, setRecommendationError] = useState(null);
-
-  const getRecommendation = async () => {
-    setLoadingRecommendation(true);
-    setRecommendationError(null);
-
-    try {
-      const response = await axios.post(`${API_URL}/ai/recommend`, {
-        stockName: stock.name,
-        price: stock.price,
-        percent: stock.percent,
-        trend: stock.isDown ? "down" : "up",
-      });
-
-      setRecommendation(response.data?.recommendation || "No recommendation available.");
-    } catch (err) {
-      console.error("Recommendation error:", err);
-      setRecommendationError("Unable to fetch recommendation.");
-    } finally {
-      setLoadingRecommendation(false);
-    }
-  };
 
   return (
     <span
@@ -374,25 +350,9 @@ const WatchListActions = ({ uid, id, stock, onDelete, onEdit, generalContext }) 
         <DeleteIcon style={{ color: "red" }} />
       </button>
 
-      <button onClick={getRecommendation} disabled={loadingRecommendation}>
-        {loadingRecommendation ? "Thinking..." : "AI"}
-      </button>
-
       <button onClick={() => setShowMenu(!showMenu)}>
         <MoreHoriz />
       </button>
-
-      {recommendation && (
-        <div className="recommendation-box" style={{ marginTop: "10px" }}>
-          <strong>AI:</strong> {recommendation}
-        </div>
-      )}
-
-      {recommendationError && (
-        <div className="recommendation-box" style={{ marginTop: "10px", color: "red" }}>
-          {recommendationError}
-        </div>
-      )}
 
       {showMenu && (
         <div
