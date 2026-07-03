@@ -67,8 +67,10 @@ const Menu = () => {
         <Link to="/positions" style={linkStyle}>Positions</Link>
         <Link to="/funds" style={linkStyle}>Funds</Link>
 
-        {/* 🔥 AI INSIDE ANALYTICS (NEW) */}
-        
+        {/* 🔥 AI CHAT ADDED HERE */}
+        <Link to="/ai" style={linkStyle}>
+          AI Chat
+        </Link>
 
         <Link to="/apps" style={linkStyle}>Apps</Link>
       </div>
