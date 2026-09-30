@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { FRONTEND_URL } from "../config";
+
 const Menu = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef();
@@ -18,7 +20,8 @@ const Menu = () => {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("dashboard-user");
-    window.location.href = "/login";
+    // Redirect to Frontend's single Auth page (not dashboard's own login)
+    window.location.href = `${FRONTEND_URL}/auth?mode=login`;
   };
 
   const getInitials = (name) => {

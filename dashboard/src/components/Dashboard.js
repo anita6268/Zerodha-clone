@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Route, Routes, useNavigate } from "react-router-dom";
+import React from "react";
+import { Routes, Route } from "react-router-dom";
 
 import Apps from "./Apps";
 import AppDetails from "./AppDetails";
@@ -14,23 +14,7 @@ import WatchList from "./WatchList";
 import { GeneralContextProvider } from "./GeneralContext";
 
 const Dashboard = () => {
-  const navigate = useNavigate();
-  const [authorized, setAuthorized] = useState(false);
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-      navigate("/login");
-    } else {
-      setAuthorized(true);
-    }
-  }, [navigate]);
-
-  if (!authorized) {
-    return <h3 style={{ padding: "30px" }}>Loading...</h3>;
-  }
-
+  // Token/auth is now handled by AuthBridge — no need to redirect to /login
   return (
     <GeneralContextProvider>
       <div className="dashboard-container">
