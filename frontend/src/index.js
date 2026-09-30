@@ -1,13 +1,12 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import "./index.css";
 
 /* Pages */
 import HomePage from "./landing_page/home/HomePage";
-import Signup from "./landing_page/signup/Signup";
-import Login from "./landing_page/signup/Login";
+import Auth from "./landing_page/signup/Auth";
 import AboutPage from "./landing_page/about/AboutPage";
 import ProductPage from "./landing_page/products/ProductsPage";
 import PricingPage from "./landing_page/pricing/PricingPage";
@@ -48,8 +47,9 @@ root.render(
           <Route path="/" element={<HomePage />} />
 
           {/* AUTH */}
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/auth" element={<Auth />} />
+          <Route path="/signup" element={<Navigate to="/auth?mode=signup" replace />} />
+          <Route path="/login" element={<Navigate to="/auth?mode=login" replace />} />
 
           {/* 🔥 PROTECTED DASHBOARD */}
           <Route

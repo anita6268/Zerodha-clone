@@ -20,7 +20,7 @@ function HomeHero() {
         </p>
 
         <div className="d-flex justify-content-center">
-          <Link to="/signup" className="btn btn-primary fs-5 px-4 py-2">
+           <Link to="/auth?mode=signup" className="btn btn-primary fs-5 px-4 py-2">
             Signup Now
           </Link>
         </div>

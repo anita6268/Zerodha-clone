@@ -11,7 +11,7 @@ function OpenAccount() {
           F&O trades.
         </p>
         <Link
-          to="/signup"
+          to="/auth?mode=signup"
           className="p-2 btn btn-primary fs-5 mb-5"
           style={{ width: "20%", margin: "0 auto", display: "inline-block" }}
         >

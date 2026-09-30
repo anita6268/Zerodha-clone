@@ -36,7 +36,7 @@ function Universe() {
           <p className="text-small text-muted">Thematic investment platform</p>
         </div>
         <Link
-          to="/signup"
+          to="/auth?mode=signup"
           className="p-2 btn btn-primary fs-5 mb-5"
           style={{ width: "20%", margin: "0 auto", display: "inline-block" }}
         >
